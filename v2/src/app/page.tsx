@@ -1,3 +1,4 @@
+import ThemeToggle from "@/components/ThemeToggle";
 import TripPlanner, { type OperatorOption, type VehicleOption } from "@/components/TripPlanner";
 import { loadImportDate, loadOperators, loadStations, loadVehicles } from "@/lib/data";
 
@@ -30,25 +31,50 @@ export default function HomePage() {
         <div className="container header-inner">
           <div className="brand">
             <span className="brand-mark" aria-hidden="true">
-              <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+              <svg viewBox="0 0 28 28" width="20" height="20" fill="none">
                 <path d="M15.8 3L6.5 15.2h6.8L11.8 25l9.7-12.5h-6.8L15.8 3z" fill="currentColor" />
               </svg>
             </span>
             <div>
               <h1 className="brand-title">MonPleinElec</h1>
-              <p className="brand-subtitle">
-                Comparateur économique de recharge rapide pour grands trajets VE
-              </p>
+              <p className="brand-subtitle">Comparateur de recharge rapide VE</p>
             </div>
           </div>
 
-          <div className="header-badges" aria-label="Couverture des données">
-            <span className="meta-pill">
-              <strong>{stationsCount.toLocaleString("fr-FR")}</strong> stations DC ≥ 100 kW
+          <div className="header-right">
+            <div className="header-badges" aria-label="Couverture des données">
+              <span className="meta-pill">
+                <strong>{stationsCount.toLocaleString("fr-FR")}</strong> stations DC ≥ 100 kW
+              </span>
+              <span className="meta-pill">
+                <strong>{operatorsCount}</strong> opérateurs comparés
+              </span>
+            </div>
+            <ThemeToggle />
+          </div>
+        </div>
+
+        <div className="data-strip">
+          <div className="container data-strip-inner">
+            <span className="data-strip-item">
+              <strong>{stationsCount.toLocaleString("fr-FR")}</strong> bornes DC ≥ 100 kW
             </span>
-            <span className="meta-pill">
-              <strong>{operatorsCount}</strong> opérateurs comparés
+            <span className="data-strip-sep" aria-hidden="true">
+              /
             </span>
+            <span className="data-strip-item">
+              <strong>{operatorsCount}</strong> réseaux
+            </span>
+            {importedAt && (
+              <>
+                <span className="data-strip-sep data-strip-extra" aria-hidden="true">
+                  /
+                </span>
+                <span className="data-strip-item data-strip-extra">
+                  ODRE · import {importedAt.slice(0, 10)}
+                </span>
+              </>
+            )}
           </div>
         </div>
       </header>

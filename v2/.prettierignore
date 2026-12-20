@@ -3,4 +3,5 @@ node_modules
 coverage
 package-lock.json
 data/raw
+data/stations.json
 public/maplibre-gl-worker.js

@@ -3,11 +3,13 @@
 import dynamic from "next/dynamic";
 import {
   useCallback,
+  useEffect,
   useMemo,
   useRef,
   useState,
   useSyncExternalStore,
   type FormEvent,
+  type ReactNode,
 } from "react";
 import type { MapStop } from "./RouteMap";
 
@@ -148,6 +150,59 @@ function subscribeOperators(callback: () => void) {
   };
 }
 
+type SectionKey = "route" | "vehicle" | "battery" | "operators";
+
+const DESKTOP_QUERY = "(min-width: 1024px)";
+
+function subscribeDesktop(callback: () => void) {
+  const mql = window.matchMedia(DESKTOP_QUERY);
+  mql.addEventListener("change", callback);
+  return () => mql.removeEventListener("change", callback);
+}
+
+function getDesktopSnapshot() {
+  return window.matchMedia(DESKTOP_QUERY).matches;
+}
+
+function getDesktopServerSnapshot() {
+  return false;
+}
+
+function prefersReducedMotion(): boolean {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function buildMapStops(result: EstimateResponse | null, scenarioKey: string): MapStop[] {
+  if (!result) return [];
+  const entries = [
+    ...result.ev_scenarios.map((s) => ({ key: `rank-${s.rank}`, scenario: s })),
+    ...(result.no_subscription_scenario
+      ? [{ key: "no-sub", scenario: result.no_subscription_scenario }]
+      : []),
+  ].sort((a, b) => a.scenario.total_cost_eur - b.scenario.total_cost_eur);
+  const scenario = entries.find((e) => e.key === scenarioKey)?.scenario ?? entries[0]?.scenario;
+  if (!scenario) return [];
+  return scenario.stops_details
+    .filter(
+      (s): s is StopDetail & { latitude: number; longitude: number } =>
+        s.latitude !== null && s.longitude !== null,
+    )
+    .map((s) => ({
+      sequence: s.sequence,
+      leg: s.leg,
+      latitude: s.latitude,
+      longitude: s.longitude,
+      name: s.name,
+      operator_name: s.operator_name,
+      power_kw: s.power_kw,
+      arrival_soc: s.arrival_soc,
+      departure_soc: s.departure_soc,
+      charging_time_minutes: s.charging_time_minutes,
+      charging_cost_eur: s.charging_cost_eur,
+      detour_minutes: s.detour_minutes,
+    }));
+}
+
 const SAMPLE_TRIPS = [
   { origin: "Paris", destination: "Biarritz", label: "Paris → Biarritz" },
   { origin: "Paris", destination: "Lyon", label: "Paris → Lyon" },
@@ -233,6 +288,50 @@ export default function TripPlanner({ initialVehicles, initialOperators }: TripP
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<EstimateResponse | null>(null);
   const [selectedScenarioKey, setSelectedScenarioKey] = useState<string>("rank-1");
+  const [collapsedSections, setCollapsedSections] = useState<Record<SectionKey, boolean>>({
+    route: false,
+    vehicle: false,
+    battery: true,
+    operators: true,
+  });
+
+  const isDesktop = useSyncExternalStore(
+    subscribeDesktop,
+    getDesktopSnapshot,
+    getDesktopServerSnapshot,
+  );
+  const sidebarRef = useRef<HTMLElement | null>(null);
+  const resultsRef = useRef<HTMLDivElement | null>(null);
+  const shouldScrollToResultsRef = useRef(false);
+
+  function isSectionCollapsed(key: SectionKey): boolean {
+    return !isDesktop && collapsedSections[key];
+  }
+
+  function toggleSection(key: SectionKey) {
+    setCollapsedSections((prev) => ({ ...prev, [key]: !prev[key] }));
+  }
+
+  function scrollToForm() {
+    sidebarRef.current?.scrollIntoView({
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+      block: "start",
+    });
+  }
+
+  // Après un calcul réussi, amène l'utilisateur (notamment sur mobile) directement aux résultats
+  // et déplace le focus pour les lecteurs d'écran.
+  useEffect(() => {
+    if (loading || !result || !shouldScrollToResultsRef.current) return;
+    shouldScrollToResultsRef.current = false;
+    const el = resultsRef.current;
+    if (!el) return;
+    el.scrollIntoView({
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+      block: "start",
+    });
+    el.focus({ preventScroll: true });
+  }, [loading, result]);
 
   const allOperatorIds = useMemo(() => initialOperators.map((op) => op.id), [initialOperators]);
   const validOperatorIds = useMemo(() => new Set(allOperatorIds), [allOperatorIds]);
@@ -390,6 +489,7 @@ export default function TripPlanner({ initialVehicles, initialOperators }: TripP
           : []),
       ].sort((a, b) => a.cost - b.cost);
       setSelectedScenarioKey(entries[0]?.key ?? "rank-1");
+      shouldScrollToResultsRef.current = true;
     } catch (err) {
       setError(err instanceof Error ? err.message : "Erreur inconnue");
     } finally {
@@ -420,36 +520,26 @@ export default function TripPlanner({ initialVehicles, initialOperators }: TripP
   const activeEntry =
     allDisplayScenarios.find((item) => item.key === selectedScenarioKey) ?? cheapestEntry;
 
-  const mapStops: MapStop[] =
-    activeEntry?.scenario.stops_details
-      .filter(
-        (s): s is StopDetail & { latitude: number; longitude: number } =>
-          s.latitude !== null && s.longitude !== null,
-      )
-      .map((s) => ({
-        sequence: s.sequence,
-        leg: s.leg,
-        latitude: s.latitude,
-        longitude: s.longitude,
-        name: s.name,
-        operator_name: s.operator_name,
-        power_kw: s.power_kw,
-        arrival_soc: s.arrival_soc,
-        departure_soc: s.departure_soc,
-        charging_time_minutes: s.charging_time_minutes,
-        charging_cost_eur: s.charging_cost_eur,
-        detour_minutes: s.detour_minutes,
-      })) ?? [];
+  const mapStops = useMemo<MapStop[]>(
+    () => buildMapStops(result, selectedScenarioKey),
+    [result, selectedScenarioKey],
+  );
 
   const noSubCost = result?.no_subscription_scenario?.total_cost_eur ?? null;
 
   return (
     <div className="planner-layout">
-      <aside className="planner-sidebar">
+      <aside className="planner-sidebar" id="parametres" ref={sidebarRef}>
         <form className="panel form-panel" onSubmit={onSubmit} aria-label="Paramètres du trajet">
-          <div className="panel-section">
-            <div className="section-head">
-              <h2>1. Itinéraire</h2>
+          <FormSection
+            id="route"
+            index="01"
+            title="Itinéraire"
+            preview={`${origin || "Départ"} → ${destination || "Destination"}`}
+            collapsible={!isDesktop}
+            collapsed={isSectionCollapsed("route")}
+            onToggle={() => toggleSection("route")}
+            extras={
               <div className="segmented" role="group" aria-label="Type de trajet">
                 <button
                   type="button"
@@ -468,8 +558,8 @@ export default function TripPlanner({ initialVehicles, initialOperators }: TripP
                   Aller-retour
                 </button>
               </div>
-            </div>
-
+            }
+          >
             <div className="route-inputs">
               <div className="field">
                 <label htmlFor="origin">Départ</label>
@@ -479,19 +569,32 @@ export default function TripPlanner({ initialVehicles, initialOperators }: TripP
                   onChange={(e) => setOrigin(e.target.value)}
                   placeholder="Ex. Paris, Lyon, Nantes…"
                   autoComplete="address-level2"
+                  enterKeyHint="search"
                   required
                 />
               </div>
 
-              <button
-                type="button"
-                className="swap-btn"
-                onClick={swapCities}
-                title="Inverser départ et destination"
-                aria-label="Inverser départ et destination"
-              >
-                ⇄
-              </button>
+              <div className="route-swap-row">
+                <span className="route-swap-line" aria-hidden="true" />
+                <button
+                  type="button"
+                  className="swap-btn"
+                  onClick={swapCities}
+                  title="Inverser départ et destination"
+                  aria-label="Inverser départ et destination"
+                >
+                  <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+                    <path
+                      d="M6.5 3.5v13M6.5 3.5 3.5 6.5M6.5 3.5l3 3M13.5 16.5v-13M13.5 16.5l3-3M13.5 16.5l-3-3"
+                      stroke="currentColor"
+                      strokeWidth="1.7"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </button>
+                <span className="route-swap-line" aria-hidden="true" />
+              </div>
 
               <div className="field">
                 <label htmlFor="destination">Destination</label>
@@ -501,6 +604,7 @@ export default function TripPlanner({ initialVehicles, initialOperators }: TripP
                   onChange={(e) => setDestination(e.target.value)}
                   placeholder="Ex. Biarritz, Nice, Marseille…"
                   autoComplete="address-level2"
+                  enterKeyHint="search"
                   required
                 />
               </div>
@@ -521,17 +625,28 @@ export default function TripPlanner({ initialVehicles, initialOperators }: TripP
                 </button>
               ))}
             </div>
-          </div>
+          </FormSection>
 
-          <div className="panel-section">
-            <div className="section-head">
-              <h2>2. Véhicule électrique</h2>
-              {isCustomConsumption && (
+          <FormSection
+            id="vehicle"
+            index="02"
+            title="Véhicule électrique"
+            preview={
+              selectedVehicle
+                ? `${selectedVehicle.model} · ${consoCity} / ${consoRoad} / ${consoMotorway} kWh/100 km`
+                : "Choisir un véhicule"
+            }
+            collapsible={!isDesktop}
+            collapsed={isSectionCollapsed("vehicle")}
+            onToggle={() => toggleSection("vehicle")}
+            extras={
+              isCustomConsumption ? (
                 <button type="button" className="link-reset" onClick={resetConsumption}>
                   Réinitialiser conso
                 </button>
-              )}
-            </div>
+              ) : undefined
+            }
+          >
             <div className="field">
               <label htmlFor="vehicle" className="sr-only">
                 Modèle de véhicule
@@ -572,6 +687,7 @@ export default function TripPlanner({ initialVehicles, initialOperators }: TripP
                       <input
                         id="conso-city"
                         type="number"
+                        inputMode="decimal"
                         min={5}
                         max={50}
                         step={0.1}
@@ -584,6 +700,7 @@ export default function TripPlanner({ initialVehicles, initialOperators }: TripP
                       <input
                         id="conso-road"
                         type="number"
+                        inputMode="decimal"
                         min={5}
                         max={50}
                         step={0.1}
@@ -596,6 +713,7 @@ export default function TripPlanner({ initialVehicles, initialOperators }: TripP
                       <input
                         id="conso-motorway"
                         type="number"
+                        inputMode="decimal"
                         min={5}
                         max={60}
                         step={0.1}
@@ -607,13 +725,17 @@ export default function TripPlanner({ initialVehicles, initialOperators }: TripP
                 </div>
               </>
             )}
-          </div>
+          </FormSection>
 
-          <div className="panel-section">
-            <div className="section-head">
-              <h2>3. Batterie &amp; fenêtre de charge</h2>
-            </div>
-
+          <FormSection
+            id="battery"
+            index="03"
+            title="Batterie & fenêtre de charge"
+            preview={`${arrivalMinSoc} → ${maxChargeSoc} % · départs ${outboundSoc} %${tripType === "round_trip" ? ` / ${returnSoc} %` : ""}`}
+            collapsible={!isDesktop}
+            collapsed={isSectionCollapsed("battery")}
+            onToggle={() => toggleSection("battery")}
+          >
             <div className="preset-grid" role="group" aria-label="Stratégies de recharge rapides">
               {CHARGE_PRESETS.map((preset) => {
                 const isActive = arrivalMinSoc === preset.minSoc && maxChargeSoc === preset.maxSoc;
@@ -733,13 +855,17 @@ export default function TripPlanner({ initialVehicles, initialOperators }: TripP
                 />
               </div>
             </div>
-          </div>
+          </FormSection>
 
-          <div className="panel-section">
-            <div className="section-head">
-              <h2>
-                4. Réseaux de charge ({selectedOperators.length}/{initialOperators.length})
-              </h2>
+          <FormSection
+            id="operators"
+            index="04"
+            title={`Réseaux de charge (${selectedOperators.length}/${initialOperators.length})`}
+            preview={`${selectedOperators.length} réseau${selectedOperators.length > 1 ? "x" : ""} sélectionné${selectedOperators.length > 1 ? "s" : ""} sur ${initialOperators.length}`}
+            collapsible={!isDesktop}
+            collapsed={isSectionCollapsed("operators")}
+            onToggle={() => toggleSection("operators")}
+            extras={
               <div className="operator-actions">
                 {selectedOperators.length < initialOperators.length && (
                   <button
@@ -760,8 +886,8 @@ export default function TripPlanner({ initialVehicles, initialOperators }: TripP
                   </button>
                 )}
               </div>
-            </div>
-
+            }
+          >
             <div className="operator-grid" role="group" aria-label="Réseaux de charge autorisés">
               {initialOperators.map((op) => {
                 const isSelected = selectedOperators.includes(op.id);
@@ -784,7 +910,7 @@ export default function TripPlanner({ initialVehicles, initialOperators }: TripP
             <p className="field-hint">
               Seuls les réseaux cochés sont utilisés pour le calcul (mémorisé sur cet appareil).
             </p>
-          </div>
+          </FormSection>
 
           <details className="advanced-panel">
             <summary className="advanced-summary">
@@ -820,6 +946,7 @@ export default function TripPlanner({ initialVehicles, initialOperators }: TripP
                   <input
                     id="thermal-conso"
                     type="number"
+                    inputMode="decimal"
                     min={3}
                     max={20}
                     step={0.1}
@@ -832,6 +959,7 @@ export default function TripPlanner({ initialVehicles, initialOperators }: TripP
                   <input
                     id="fuel-price"
                     type="number"
+                    inputMode="decimal"
                     min={0.5}
                     max={5}
                     step={0.05}
@@ -855,7 +983,7 @@ export default function TripPlanner({ initialVehicles, initialOperators }: TripP
 
           <button
             type="submit"
-            className="submit-btn"
+            className="submit-btn desktop-submit"
             disabled={loading || !vehicleId || Boolean(settingsWarning)}
           >
             {loading ? (
@@ -905,16 +1033,19 @@ export default function TripPlanner({ initialVehicles, initialOperators }: TripP
 
         {!loading && !result && !error && (
           <div className="panel empty-state">
-            <span className="eyebrow">Aide à la décision économique VE</span>
+            <span className="eyebrow">Cockpit de recharge rapide VE</span>
             <h2>Quel opérateur choisir pour votre prochain grand trajet ?</h2>
             <p className="empty-lead">
-              Renseignez votre itinéraire et ajustez votre fenêtre de recharge à gauche.
-              MonPleinElec simule vos arrêts réels le long de la route et compare le coût complet
-              (kWh + abonnements) sur 11 grands réseaux français.
+              Renseignez votre itinéraire et ajustez votre fenêtre de recharge. MonPleinElec simule
+              vos arrêts réels le long de la route et compare le coût complet (kWh + abonnements)
+              sur 11 grands réseaux français.
             </p>
 
             <div className="feature-grid">
               <div className="feature-card">
+                <span className="feature-index" aria-hidden="true">
+                  01
+                </span>
                 <span className="feature-kpi">15 → 75 %</span>
                 <h3>Optimisé pour la courbe de charge</h3>
                 <p>
@@ -923,6 +1054,9 @@ export default function TripPlanner({ initialVehicles, initialOperators }: TripP
                 </p>
               </div>
               <div className="feature-card">
+                <span className="feature-index" aria-hidden="true">
+                  02
+                </span>
                 <span className="feature-kpi">1 ou 2 réseaux</span>
                 <h3>Abonnements amortis sur le trajet</h3>
                 <p>
@@ -931,6 +1065,9 @@ export default function TripPlanner({ initialVehicles, initialOperators }: TripP
                 </p>
               </div>
               <div className="feature-card">
+                <span className="feature-index" aria-hidden="true">
+                  03
+                </span>
                 <span className="feature-kpi">VE vs Thermique</span>
                 <h3>Écart de coût et de temps lisible</h3>
                 <p>
@@ -961,7 +1098,7 @@ export default function TripPlanner({ initialVehicles, initialOperators }: TripP
         )}
 
         {!loading && result && (
-          <div className="results-stack">
+          <div className="results-stack" id="resultats" ref={resultsRef} tabIndex={-1}>
             <div className="panel summary-banner">
               <div className="summary-top">
                 <div>
@@ -1051,7 +1188,8 @@ export default function TripPlanner({ initialVehicles, initialOperators }: TripP
               </div>
             ) : (
               <>
-                <div className="scenarios-grid" role="list" aria-label="Scénarios recommandés">
+                <p className="scenarios-swipe-hint">Glissez pour comparer · touchez un scénario</p>
+                <div className="scenarios-grid" role="group" aria-label="Scénarios recommandés">
                   {allDisplayScenarios.map(({ key, scenario, isNoSub }) => {
                     const isBest = cheapestEntry?.key === key;
                     const isSelected = activeEntry?.key === key;
@@ -1060,7 +1198,6 @@ export default function TripPlanner({ initialVehicles, initialOperators }: TripP
                     return (
                       <article
                         key={key}
-                        role="listitem"
                         className={`scenario-card ${isBest ? "scenario-best" : ""} ${
                           isSelected ? "scenario-selected" : ""
                         }`}
@@ -1131,7 +1268,9 @@ export default function TripPlanner({ initialVehicles, initialOperators }: TripP
                               <dd>
                                 {scenario.number_of_stops}{" "}
                                 {scenario.number_of_stops > 1 ? "arrêts" : "arrêt"} ·{" "}
-                                {formatDuration(scenario.total_time_minutes)}
+                                <span className="nowrap">
+                                  {formatDuration(scenario.total_time_minutes)}
+                                </span>
                               </dd>
                             </div>
                           </dl>
@@ -1150,13 +1289,6 @@ export default function TripPlanner({ initialVehicles, initialOperators }: TripP
                     );
                   })}
                 </div>
-
-                {result.thermal_reference && cheapestEntry && (
-                  <ThermalComparisonCard
-                    thermal={result.thermal_reference}
-                    bestEv={cheapestEntry.scenario}
-                  />
-                )}
 
                 {activeEntry && (
                   <div className="panel detail-panel">
@@ -1206,21 +1338,17 @@ export default function TripPlanner({ initialVehicles, initialOperators }: TripP
 
                             <div className="stop-body">
                               <div className="stop-top">
-                                <div>
+                                <div className="stop-identity">
                                   <strong className="stop-name">{stop.name}</strong>
                                   <div className="stop-sub">
                                     <span>{stop.operator_name}</span>
-                                    <span>·</span>
                                     <span>{stop.plan_name}</span>
                                     {stop.price_per_kwh_eur !== null && (
-                                      <>
-                                        <span>·</span>
-                                        <strong>{formatKwhPrice(stop.price_per_kwh_eur)}</strong>
-                                      </>
+                                      <strong className="stop-price">
+                                        {formatKwhPrice(stop.price_per_kwh_eur)}
+                                      </strong>
                                     )}
-                                    <span>·</span>
                                     <span>{stop.power_kw} kW DC</span>
-                                    <span>·</span>
                                     <span>Détour ~{stop.detour_minutes} min</span>
                                   </div>
                                 </div>
@@ -1242,6 +1370,7 @@ export default function TripPlanner({ initialVehicles, initialOperators }: TripP
                               <div className="stop-bottom">
                                 <div className="soc-bar-wrap">
                                   <span className="soc-numbers">
+                                    <span className="soc-label">SOC</span>
                                     {stop.arrival_soc} % → <strong>{stop.departure_soc} %</strong>
                                   </span>
                                   <div className="soc-mini-track" aria-hidden="true">
@@ -1258,17 +1387,32 @@ export default function TripPlanner({ initialVehicles, initialOperators }: TripP
                                     />
                                   </div>
                                 </div>
-                                <div className="stop-stats">
-                                  <span
+
+                                <div className="stop-kpis">
+                                  <div
+                                    className="stop-kpi"
                                     title={`Tronçon : ville ${Math.round(stop.segment_road_breakdown_km.city)} km, route ${Math.round(stop.segment_road_breakdown_km.road)} km, autoroute ${Math.round(stop.segment_road_breakdown_km.motorway)} km`}
                                   >
-                                    Tronçon {Math.round(stop.segment_distance_km)} km (
-                                    {stop.segment_energy_kwh.toFixed(1)} kWh)
-                                  </span>
-                                  <span>·</span>
-                                  <span>+{stop.energy_added_kwh.toFixed(1)} kWh</span>
-                                  <span>·</span>
-                                  <span>{stop.charging_time_minutes} min</span>
+                                    <span className="stop-kpi-label">Tronçon</span>
+                                    <strong>{Math.round(stop.segment_distance_km)} km</strong>
+                                    <span className="stop-kpi-sub">
+                                      {stop.segment_energy_kwh.toFixed(1)} kWh
+                                    </span>
+                                  </div>
+                                  <div className="stop-kpi">
+                                    <span className="stop-kpi-label">Ajouté</span>
+                                    <strong>+{stop.energy_added_kwh.toFixed(1)} kWh</strong>
+                                    <span className="stop-kpi-sub">
+                                      {stop.energy_added_kwh > 0
+                                        ? `${(stop.charging_cost_eur / stop.energy_added_kwh).toFixed(2).replace(".", ",")} €/kWh effectif`
+                                        : "—"}
+                                    </span>
+                                  </div>
+                                  <div className="stop-kpi">
+                                    <span className="stop-kpi-label">Temps</span>
+                                    <strong>{stop.charging_time_minutes} min</strong>
+                                    <span className="stop-kpi-sub">de recharge</span>
+                                  </div>
                                 </div>
                               </div>
                             </div>
@@ -1278,10 +1422,17 @@ export default function TripPlanner({ initialVehicles, initialOperators }: TripP
                     )}
                   </div>
                 )}
+
+                {result.thermal_reference && cheapestEntry && (
+                  <ThermalComparisonCard
+                    thermal={result.thermal_reference}
+                    bestEv={cheapestEntry.scenario}
+                  />
+                )}
               </>
             )}
 
-            <aside className="freshness-note" aria-label="Hypothèses et fraîcheur des données">
+            <div className="freshness-note" role="note">
               <strong>Hypothèses &amp; prudence :</strong> temps fixe de 3 min/arrêt, bornes DC ≥
               100 kW publiques ({result.data_freshness.stations_source}
               {result.data_freshness.stations_imported_at
@@ -1290,11 +1441,115 @@ export default function TripPlanner({ initialVehicles, initialOperators }: TripP
               ), tarifs vérifiés jusqu’au{" "}
               {result.data_freshness.pricing_reviewed_at ?? "non renseigné"}. Les résultats sont des
               estimations hors météo, dénivelé, trafic et disponibilité temps réel.
-            </aside>
+            </div>
           </div>
         )}
       </section>
+
+      <div className="mobile-cta-bar" role="region" aria-label="Actions de calcul">
+        {result && !loading ? (
+          <>
+            <div className="cta-bar-info">
+              <span className="cta-bar-label">Meilleur scénario</span>
+              <strong className="cta-bar-price">
+                {cheapestEntry ? formatEur(cheapestEntry.scenario.total_cost_eur) : "—"}
+              </strong>
+            </div>
+            <button type="button" className="ghost-btn cta-bar-edit" onClick={scrollToForm}>
+              Modifier
+            </button>
+            <button
+              type="button"
+              className="submit-btn cta-bar-run"
+              onClick={() => void runEstimate()}
+              disabled={!vehicleId || Boolean(settingsWarning)}
+            >
+              Relancer
+            </button>
+          </>
+        ) : (
+          <button
+            type="button"
+            className="submit-btn"
+            onClick={() => void runEstimate()}
+            disabled={loading || !vehicleId || Boolean(settingsWarning)}
+          >
+            {loading ? (
+              <>
+                <span className="spinner" aria-hidden="true" /> Calcul en cours…
+              </>
+            ) : (
+              "Comparer les scénarios"
+            )}
+          </button>
+        )}
+      </div>
     </div>
+  );
+}
+
+function FormSection({
+  id,
+  index,
+  title,
+  preview,
+  collapsible,
+  collapsed,
+  onToggle,
+  extras,
+  children,
+}: {
+  id: string;
+  index: string;
+  title: ReactNode;
+  preview?: string;
+  collapsible: boolean;
+  collapsed: boolean;
+  onToggle: () => void;
+  extras?: ReactNode;
+  children: ReactNode;
+}) {
+  const headingContent = (
+    <>
+      <span className="section-num" aria-hidden="true">
+        {index}
+      </span>
+      <span className="section-title-group">
+        <span className="section-title">{title}</span>
+        {collapsible && preview && <span className="section-preview">{preview}</span>}
+      </span>
+      {collapsible && (
+        <span className="section-chevron" aria-hidden="true">
+          ▾
+        </span>
+      )}
+    </>
+  );
+
+  return (
+    <section className={`panel-section${collapsed ? " is-collapsed" : ""}`}>
+      <div className="section-head">
+        <h2 className="section-heading">
+          {collapsible ? (
+            <button
+              type="button"
+              className="section-toggle"
+              aria-expanded={!collapsed}
+              aria-controls={`section-${id}`}
+              onClick={onToggle}
+            >
+              {headingContent}
+            </button>
+          ) : (
+            <span className="section-toggle section-toggle-static">{headingContent}</span>
+          )}
+        </h2>
+        {extras && <div className="section-extras">{extras}</div>}
+      </div>
+      <div id={`section-${id}`} className="section-body" hidden={collapsed}>
+        {children}
+      </div>
+    </section>
   );
 }
 
