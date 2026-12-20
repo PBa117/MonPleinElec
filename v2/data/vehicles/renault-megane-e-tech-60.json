@@ -1,0 +1,25 @@
+{
+  "id": "renault-megane-e-tech-60",
+  "brand": "Renault",
+  "model": "Mégane E-Tech",
+  "variant": "EV60 220 ch",
+  "battery_useful_kwh": 60,
+  "dc_connector": "CCS",
+  "consumption_kwh_100": { "city": 12.5, "road": 15.5, "motorway": 20.0 },
+  "max_dc_power_kw": 130,
+  "charging_curve": [
+    { "soc": 0, "power_kw": 120 },
+    { "soc": 10, "power_kw": 129 },
+    { "soc": 20, "power_kw": 115 },
+    { "soc": 30, "power_kw": 95 },
+    { "soc": 40, "power_kw": 85 },
+    { "soc": 50, "power_kw": 75 },
+    { "soc": 60, "power_kw": 65 },
+    { "soc": 70, "power_kw": 55 },
+    { "soc": 80, "power_kw": 45 },
+    { "soc": 90, "power_kw": 30 },
+    { "soc": 100, "power_kw": 20 }
+  ],
+  "source": "https://ev-database.org/car/3132/Renault-Megane-E-Tech-EV60-220hp — valeurs calibrées pour conditions moyennes France (tempéré ~15 °C, autoroute 130 km/h) à partir de la plage EVDB (mild 10.3/13.3/16.7, cold 16.0/18.5/21.8). Courbe de charge calée sur les temps annoncés : Renault 15->80 % en 32 min, EVDB/Fastned 10->80 % en 33 min (moyenne 80 kW).",
+  "last_reviewed_at": "2026-11-29"
+}

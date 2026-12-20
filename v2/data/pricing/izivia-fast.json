@@ -1,0 +1,19 @@
+{
+  "operator_id": "izivia-fast",
+  "plans": [
+    {
+      "id": "izivia-fast-direct",
+      "name": "Sans abonnement (CB, QR code, app IZIVIA ou Pass IZIVIA) - heures pleines",
+      "requires_subscription": false,
+      "subscription_cost_eur": 0,
+      "price_per_kwh_eur": 0.35,
+      "minute_fee_eur": 0,
+      "dc_min_power_kw": 100,
+      "status": "confirmed",
+      "valid_from": "2026-11-28",
+      "source_url": "https://izivia.com/blog/combien-coute-une-recharge-en-voiture-electrique",
+      "last_reviewed_at": "2026-11-28",
+      "notes": "Réseau ultra-rapide IZIVIA FAST (EDF) sur les parkings McDonald's France : > 2 000 points 150-200 kW. 0,35 €/kWh pour les sessions entamées 11h30-15h et 18h-9h. Happy Hour 0,30 €/kWh (sessions entamées 9h-11h30 et 15h-18h, source : https://izivia.com/installation-bornes-de-recharge/izivia-bornes-recharge-ultra-rapide-mcdonalds-france) — non modélisé en MVP (pas de dimension horaire), hypothèse conservatrice heures pleines. Pas d'abonnement : Pass IZIVIA Access = badge 15 € une fois, sans mensualité. Quelques parkings McDo sont équipés par d'autres opérateurs (Powerdot, Electra, Freshmile) avec leurs propres tarifs."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "operator_id": "iecharge",
+  "plans": [
+    {
+      "id": "iecharge-direct",
+      "name": "Sans abonnement (app IECharge ou carte bancaire)",
+      "requires_subscription": false,
+      "subscription_cost_eur": 0,
+      "price_per_kwh_eur": 0.25,
+      "minute_fee_eur": 0,
+      "dc_min_power_kw": 100,
+      "status": "confirmed",
+      "valid_from": "2026-11-28",
+      "source_url": "https://iecharge.io/fr/prix/",
+      "last_reviewed_at": "2026-11-28",
+      "notes": "Prix unique 0,25 €/kWh TTC pour la recharge haute puissance (jusqu'à 320 kW), via app ou CB sans contact. Pas d'abonnement ni de frais de session. Prix promotionnel en cours : tarif standard historique 0,30 €/kWh (sources secondaires) ; baromètre Kargit nov. 2026 confirme 0,25 € sur 159 bornes. À réviser si la promo se termine."
+    }
+  ]
+}

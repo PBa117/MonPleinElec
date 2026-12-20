@@ -1,0 +1,33 @@
+{
+  "operator_id": "lidl",
+  "plans": [
+    {
+      "id": "lidl-plus-direct",
+      "name": "Sans abonnement payant (application gratuite Lidl Plus) - DC",
+      "requires_subscription": false,
+      "subscription_cost_eur": 0,
+      "price_per_kwh_eur": 0.29,
+      "minute_fee_eur": 0,
+      "dc_min_power_kw": 120,
+      "status": "confirmed",
+      "valid_from": "2026-11-28",
+      "source_url": "https://www.lidl.fr/c/e-mobilite/s10037236",
+      "last_reviewed_at": "2026-11-28",
+      "notes": "Recharge payante (fin de la recharge gratuite). DC : 0,29 €/kWh TTC via Lidl Plus (offre à durée limitée, prix barré 0,39 €). Bornes DC 120 et 180 kW. Préautorisation 40 €. Lidl Plus = app de fidélité gratuite, pas un abonnement payant. Tarif uniforme France. Baisse de prix annoncée le 18/09/2026."
+    },
+    {
+      "id": "lidl-qr-chargepoint-direct",
+      "name": "Sans abonnement, sans Lidl Plus (QR code ou carte ChargePoint) - DC",
+      "requires_subscription": false,
+      "subscription_cost_eur": 0,
+      "price_per_kwh_eur": 0.39,
+      "minute_fee_eur": 0,
+      "dc_min_power_kw": 120,
+      "status": "confirmed",
+      "valid_from": "2026-11-28",
+      "source_url": "https://www.lidl.fr/c/tarifs-bornes/s10027299",
+      "last_reviewed_at": "2026-11-28",
+      "notes": "Page tarifaire officielle Lidl : DC 0,39 €/kWh via QR code ou carte ChargePoint (hors promo Lidl Plus). Facturation au kWh consommé, pas de frais de session. Carte de mobilité tierce : tarif Lidl + commission de l'opérateur."
+    }
+  ]
+}

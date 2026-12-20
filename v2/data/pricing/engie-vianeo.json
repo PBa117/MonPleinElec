@@ -1,0 +1,47 @@
+{
+  "operator_id": "engie-vianeo",
+  "plans": [
+    {
+      "id": "engie-vianeo-app-direct",
+      "name": "Sans abonnement (application ENGIE Vianeo, fidélité Vianeo+ gratuite)",
+      "requires_subscription": false,
+      "subscription_cost_eur": 0,
+      "price_per_kwh_eur": 0.53,
+      "minute_fee_eur": 0,
+      "dc_min_power_kw": 100,
+      "status": "confirmed",
+      "valid_from": "2026-11-28",
+      "source_url": "https://www.engie-vianeo.com/tarifs-recharge-voiture-electrique/",
+      "last_reviewed_at": "2026-11-28",
+      "notes": "Tarif moyen affiché 0,53 €/kWh via l'app (-10 % fidélité gratuite) ; 'à partir de 0,54 €' sur autoroutes. Prix variable par station, affiché dans l'app. Des frais à la minute s'appliquent sur certaines stations (montant non publié) — non modélisés. Superchargeurs 300-400 kW."
+    },
+    {
+      "id": "engie-vianeo-cb-direct",
+      "name": "Sans abonnement (CB / Apple Pay / Google Pay, sans l'app)",
+      "requires_subscription": false,
+      "subscription_cost_eur": 0,
+      "price_per_kwh_eur": 0.59,
+      "minute_fee_eur": 0,
+      "dc_min_power_kw": 100,
+      "status": "confirmed",
+      "valid_from": "2026-11-28",
+      "source_url": "https://www.engie-vianeo.com/tarifs-recharge-voiture-electrique/",
+      "last_reviewed_at": "2026-11-28",
+      "notes": "Tarif public moyen 0,59 €/kWh ; 'à partir de 0,60 €' sur autoroutes. Environ 10 % plus cher que via l'app. Frais à la minute possibles sur certaines stations (montant non publié)."
+    },
+    {
+      "id": "engie-vianeo-max",
+      "name": "Abonnement ENGIE Vianeo Max",
+      "requires_subscription": true,
+      "subscription_cost_eur": 9.99,
+      "price_per_kwh_eur": 0.33,
+      "minute_fee_eur": 0,
+      "dc_min_power_kw": 100,
+      "status": "confirmed",
+      "valid_from": "2026-11-28",
+      "source_url": "https://www.engie-vianeo.com/abonnement-recharge-voiture-electrique/",
+      "last_reviewed_at": "2026-11-28",
+      "notes": "0,33 €/kWh sur toutes les bornes ENGIE Vianeo en France (autoroutes incluses), 9,99 €/mois sans engagement, souscription via l'app. Les éventuels frais à la minute restent applicables (montant non publié)."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "izivia-fast": {
+    "assume_ccs_min_power_kw": 100,
+    "reason": "Les 2 426 points IZIVIA FAST >= 100 kW sont déclarés 'Type 2 uniquement' (prise_type_combo_ccs=false) dans la consolidation ODRE, ce qui est physiquement incohérent pour du DC 150-200 kW. Le réseau est équipé de bornes Delta UFC 200 avec connecteur CCS (communiqué Delta et Charged EVs). Le connecteur CCS est donc présumé pour ces points.",
+    "source": "https://chargedevs.com/newswire/delta-to-provide-ev-chargers-for-izivia-fast-charging-network-at-mcdonalds-outlets-in-france",
+    "reviewed_at": "2026-11-28"
+  }
+}

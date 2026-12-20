@@ -1,0 +1,33 @@
+{
+  "operator_id": "powerdot",
+  "plans": [
+    {
+      "id": "powerdot-direct",
+      "name": "Sans abonnement (paiement direct CB / QR code)",
+      "requires_subscription": false,
+      "subscription_cost_eur": 0,
+      "price_per_kwh_eur": 0.62,
+      "minute_fee_eur": 0,
+      "dc_min_power_kw": 100,
+      "status": "estimated",
+      "valid_from": "2026-11-28",
+      "source_url": "https://kargit.fr/bornes-recharge-rapide/powerdot",
+      "last_reviewed_at": "2026-11-28",
+      "notes": "Pas de grille publique officielle : prix variable selon le site et la puissance, affiché sur la borne. Relevé Kargit du 28/11/2026 (1 152 bornes rapides, jusqu'à 300 kW) : 0,35 à 0,62 €/kWh, médiane 0,62 €. Pas de frais de démarrage ; frais d'occupation possibles selon site (non publiés). Powerdot n'a pas d'app propre : CB/QR ou badges tiers."
+    },
+    {
+      "id": "powerdot-electroverse",
+      "name": "Abonnement Powerdot via Octopus Electroverse",
+      "requires_subscription": true,
+      "subscription_cost_eur": 1.99,
+      "price_per_kwh_eur": 0.48,
+      "minute_fee_eur": 0,
+      "dc_min_power_kw": 100,
+      "status": "estimated",
+      "valid_from": "2026-11-28",
+      "source_url": "https://electroverse.com/community/electroverse-features/electroverse-subscriptions-what-are-they-and-how-to-sign-up",
+      "last_reviewed_at": "2026-11-28",
+      "notes": "Abonnement officiel Electroverse : 1,99 €/mois, -22 % sur les bornes Powerdot en France. Prix au kWh estimé : 0,62 (médiane directe) x 0,78 = 0,48 € ; le prix réel dépend du tarif du site. Canal de souscription officiel de Powerdot."
+    }
+  ]
+}

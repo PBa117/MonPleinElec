@@ -1,0 +1,17 @@
+{
+  "ionity": ["IONITY", "Ionity"],
+  "fastned": ["Fastned France", "Fastned"],
+  "electra": ["Electra"],
+  "atlante": ["Atlante France", "Atlante | FR*ATL", "Atlante"],
+  "totalenergies": [
+    "TotalEnergies Charging Services",
+    "TotalEnergies Marketing France",
+    "TotalEnergies"
+  ],
+  "allego": ["Allego"],
+  "engie-vianeo": ["ENGIE Vianeo", "Engie Vianeo"],
+  "powerdot": ["Power Dot France", "Powerdot", "Power Dot"],
+  "iecharge": ["NW IECharge", "IECharge"],
+  "lidl": ["LIDL France", "Lidl France", "Lidl"],
+  "izivia-fast": ["IZIVIA FAST"]
+}

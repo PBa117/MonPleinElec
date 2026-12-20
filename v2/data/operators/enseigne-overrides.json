@@ -1,0 +1,16 @@
+[
+  {
+    "operator_id": "izivia-fast",
+    "match": "izivia fast",
+    "mode": "equals",
+    "reason": "Le réseau ultra-rapide IZIVIA FAST (parkings McDonald's) est enregistré sous nom_operateur 'IZIVIA' dans ODRE, sans distinction. L'enseigne 'IZIVIA FAST' identifie ce réseau.",
+    "reviewed_at": "2026-11-28"
+  },
+  {
+    "operator_id": "izivia-fast",
+    "match": "mcdonald",
+    "mode": "contains",
+    "reason": "Certaines stations McDonald's ont une enseigne au nom du restaurant (ex. 'McDonald's - Vigneux de Bretagne') sous nom_operateur 'IZIVIA'.",
+    "reviewed_at": "2026-11-28"
+  }
+]

@@ -1,0 +1,248 @@
+[
+  {
+    "operator_id": "ionity",
+    "operator_name": "Ionity",
+    "plans": [
+      {
+        "id": "ionity-base",
+        "name": "Ionity sans abonnement et avec l'application",
+        "subscription_cost_eur": 0,
+        "price_per_kwh_eur": 0.52,
+        "minute_fee_eur": 0,
+        "requires_subscription": false,
+        "dc_min_power_kw": 100
+      },
+      {
+        "id": "ionity-passport-motion",
+        "name": "Ionity Motion",
+        "subscription_cost_eur": 5.99,
+        "price_per_kwh_eur": 0.39,
+        "minute_fee_eur": 0,
+        "requires_subscription": true,
+        "dc_min_power_kw": 100
+      },
+      {
+        "id": "ionity-passport-power",
+        "name": "Ionity Power",
+        "subscription_cost_eur": 11.99,
+        "price_per_kwh_eur": 0.31,
+        "minute_fee_eur": 0,
+        "requires_subscription": true,
+        "dc_min_power_kw": 100
+      }
+    ]
+  },
+  {
+    "operator_id": "fastned",
+    "operator_name": "Fastned",
+    "plans": [
+      {
+        "id": "fastned-base",
+        "name": "Fastned sans abonnement et avec l'application",
+        "subscription_cost_eur": 0,
+        "price_per_kwh_eur": 0.61,
+        "minute_fee_eur": 0,
+        "requires_subscription": false,
+        "dc_min_power_kw": 100
+      },
+      {
+        "id": "fastned-gold-member",
+        "name": "Fastned Gold Member",
+        "subscription_cost_eur": 5.99,
+        "price_per_kwh_eur": 0.43,
+        "minute_fee_eur": 0,
+        "requires_subscription": true,
+        "dc_min_power_kw": 100
+      }
+    ]
+  },
+  {
+    "operator_id": "electra",
+    "operator_name": "Electra",
+    "plans": [
+      {
+        "id": "electra-base",
+        "name": "Electra sans abonnement et avec l'application",
+        "subscription_cost_eur": 0,
+        "price_per_kwh_eur": 0.61,
+        "minute_fee_eur": 0,
+        "requires_subscription": false,
+        "dc_min_power_kw": 100
+      },
+      {
+        "id": "electra-essential",
+        "name": "Electra+ Essential",
+        "subscription_cost_eur": 1.99,
+        "price_per_kwh_eur": 0.51,
+        "minute_fee_eur": 0,
+        "requires_subscription": true,
+        "dc_min_power_kw": 100
+      },
+      {
+        "id": "electra-smart",
+        "name": "Electra+ Smart",
+        "subscription_cost_eur": 4.99,
+        "price_per_kwh_eur": 0.41,
+        "minute_fee_eur": 0,
+        "requires_subscription": true,
+        "dc_min_power_kw": 100
+      }
+    ]
+  },
+  {
+    "operator_id": "atlante",
+    "operator_name": "Atlante",
+    "plans": [
+      {
+        "id": "atlante-base",
+        "name": "Atlante sans abonnement et avec l'application",
+        "subscription_cost_eur": 0,
+        "price_per_kwh_eur": 0.54,
+        "minute_fee_eur": 0,
+        "requires_subscription": false,
+        "dc_min_power_kw": 100
+      },
+      {
+        "id": "atlante-go",
+        "name": "Atlante Go",
+        "subscription_cost_eur": 4.99,
+        "price_per_kwh_eur": 0.145,
+        "minute_fee_eur": 0,
+        "requires_subscription": true,
+        "dc_min_power_kw": 100
+      }
+    ]
+  },
+  {
+    "operator_id": "totalenergie",
+    "operator_name": "TotalEnergie",
+    "plans": [
+      {
+        "id": "totalenergie-base",
+        "name": "TotalEnergie sans abonnement et avec carte Charge+",
+        "subscription_cost_eur": 0,
+        "price_per_kwh_eur": 0.65,
+        "minute_fee_eur": 0,
+        "requires_subscription": false,
+        "dc_min_power_kw": 100
+      },
+      {
+        "id": "totalenergie-zen",
+        "name": "TotalEnergie Zen",
+        "subscription_cost_eur": 3.9,
+        "price_per_kwh_eur": 0.55,
+        "minute_fee_eur": 0,
+        "requires_subscription": true,
+        "dc_min_power_kw": 100
+      }
+    ]
+  },
+  {
+    "operator_id": "allego",
+    "operator_name": "Allego",
+    "plans": [
+      {
+        "id": "allego-smart",
+        "name": "Allego sans abonnement et avec avec l'application (Smart)",
+        "subscription_cost_eur": 0,
+        "price_per_kwh_eur": 0.56,
+        "minute_fee_eur": 0,
+        "requires_subscription": false,
+        "dc_min_power_kw": 100
+      },
+      {
+        "id": "allego-plus",
+        "name": "Allego Plus",
+        "subscription_cost_eur": 9.99,
+        "price_per_kwh_eur": 0.39,
+        "minute_fee_eur": 0,
+        "requires_subscription": true,
+        "dc_min_power_kw": 100
+      }
+    ]
+  },
+  {
+    "operator_id": "engie-vianeo",
+    "operator_name": "Engie Vianeo",
+    "plans": [
+      {
+        "id": "engie-vianeo-base",
+        "name": "Engie Vianeo sans abonnement et avec avec l'application",
+        "subscription_cost_eur": 0,
+        "price_per_kwh_eur": 0.54,
+        "minute_fee_eur": 0,
+        "requires_subscription": false,
+        "dc_min_power_kw": 100
+      },
+      {
+        "id": "engie-vianeo-abo",
+        "name": "Engie Vianeo avec abonnement",
+        "subscription_cost_eur": 9.99,
+        "price_per_kwh_eur": 0.33,
+        "minute_fee_eur": 0,
+        "requires_subscription": true,
+        "dc_min_power_kw": 100
+      }
+    ]
+  },
+  {
+    "operator_id": "powerdot",
+    "operator_name": "Powerdot",
+    "plans": [
+      {
+        "id": "powerdot-base",
+        "name": "Powerdot sans abonnement et avec avec l'application",
+        "subscription_cost_eur": 0,
+        "price_per_kwh_eur": 0.53,
+        "minute_fee_eur": 0,
+        "requires_subscription": false,
+        "dc_min_power_kw": 100
+      }
+    ]
+  },
+  {
+    "operator_id": "iecharge",
+    "operator_name": "IEcharge",
+    "plans": [
+      {
+        "id": "iecharge-base",
+        "name": "IEcharge sans abonnement et avec avec l'application",
+        "subscription_cost_eur": 0,
+        "price_per_kwh_eur": 0.25,
+        "minute_fee_eur": 0,
+        "requires_subscription": false,
+        "dc_min_power_kw": 100
+      }
+    ]
+  },
+  {
+    "operator_id": "lidl",
+    "operator_name": "Lidl",
+    "plans": [
+      {
+        "id": "lidl-base",
+        "name": "Lidl sans abonnement et avec avec l'application",
+        "subscription_cost_eur": 0,
+        "price_per_kwh_eur": 0.29,
+        "minute_fee_eur": 0,
+        "requires_subscription": false,
+        "dc_min_power_kw": 100
+      }
+    ]
+  },
+  {
+    "operator_id": "mcdonald",
+    "operator_name": "McDonald",
+    "plans": [
+      {
+        "id": "mcdonald-base",
+        "name": "McDonald sans abonnement et avec avec l'application",
+        "subscription_cost_eur": 0,
+        "price_per_kwh_eur": 0.35,
+        "minute_fee_eur": 0,
+        "requires_subscription": false,
+        "dc_min_power_kw": 100
+      }
+    ]
+  }
+]

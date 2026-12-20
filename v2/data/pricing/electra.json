@@ -1,0 +1,64 @@
+{
+  "operator_id": "electra",
+  "plans": [
+    {
+      "id": "electra-app",
+      "name": "Application Electra (sans abonnement)",
+      "requires_subscription": false,
+      "subscription_cost_eur": 0,
+      "price_per_kwh_eur": 0.64,
+      "minute_fee_eur": 0.4,
+      "minute_fee_after_minutes": 5,
+      "dc_min_power_kw": 100,
+      "status": "confirmed",
+      "valid_from": "2026-11-28",
+      "source_url": "https://www.go-electra.com/fr/price/",
+      "last_reviewed_at": "2026-11-28",
+      "notes": "Tarification dynamique : 0,39 € (heures creuses) à 0,64 € (heures pleines) TTC ; valeur retenue = plafond heures pleines (hypothèse conservatrice). Prix verrouillé dans l'app avant session. Frais d'occupation 0,40 €/min UNIQUEMENT si batterie > 80 % ET station saturée (grâce 5 min, plafond 50 €/session) ; sinon 0. Le moteur MVP ne les applique pas (condition de saturation inconnue, pas de temps réel)."
+    },
+    {
+      "id": "electra-cb",
+      "name": "CB sans contact / pass de recharge (sans application)",
+      "requires_subscription": false,
+      "subscription_cost_eur": 0,
+      "price_per_kwh_eur": 0.64,
+      "minute_fee_eur": 0,
+      "dc_min_power_kw": 100,
+      "status": "confirmed",
+      "valid_from": "2026-11-28",
+      "source_url": "https://www.go-electra.com/fr/price/",
+      "last_reviewed_at": "2026-11-28",
+      "notes": "À partir de 0,64 €/kWh TTC (peut être plus élevé selon la station). Via badge/app d'un autre opérateur, le tarif final dépend de cet opérateur."
+    },
+    {
+      "id": "electra-plus-essential",
+      "name": "Electra+ Essential",
+      "requires_subscription": true,
+      "subscription_cost_eur": 1.99,
+      "price_per_kwh_eur": 0.54,
+      "minute_fee_eur": 0.4,
+      "minute_fee_after_minutes": 5,
+      "dc_min_power_kw": 100,
+      "status": "confirmed",
+      "valid_from": "2026-11-28",
+      "source_url": "https://www.go-electra.com/fr/electra-plus/",
+      "last_reviewed_at": "2026-11-28",
+      "notes": "Remise fixe de 0,10 €/kWh sur le tarif dynamique (0,39-0,64 €) -> 0,29 à 0,54 €/kWh ; valeur retenue = plafond heures pleines. Sans engagement, mensuel (option annuelle -16 %). Mêmes frais d'occupation conditionnels."
+    },
+    {
+      "id": "electra-plus-smart",
+      "name": "Electra+ Smart",
+      "requires_subscription": true,
+      "subscription_cost_eur": 4.99,
+      "price_per_kwh_eur": 0.44,
+      "minute_fee_eur": 0.4,
+      "minute_fee_after_minutes": 5,
+      "dc_min_power_kw": 100,
+      "status": "confirmed",
+      "valid_from": "2026-11-28",
+      "source_url": "https://www.go-electra.com/fr/electra-plus/",
+      "last_reviewed_at": "2026-11-28",
+      "notes": "Remise fixe de 0,20 €/kWh -> 0,19 à 0,44 €/kWh ; valeur retenue = plafond heures pleines. Sans engagement (option annuelle -16 %). Donne aussi 0,49 €/kWh sur les réseaux partenaires ChargeLeague (Atlante, Fastned, Ionity) en France — non modélisé en MVP (scénarios limités aux réseaux directs)."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "name": "monpleinelec",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Comparateur de coût de recharge pour grands trajets en véhicule électrique",
+  "license": "AGPL-3.0-only",
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "dev": "npm run copy:worker && next dev",
+    "build": "npm run copy:worker && next build",
+    "start": "next start",
+    "copy:worker": "node scripts/copy-worker.mjs",
+    "lint": "eslint",
+    "lint:fix": "eslint --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "import:stations": "tsx scripts/import-stations.ts",
+    "scan:operators": "tsx scripts/scan-operators.ts",
+    "validate:data": "tsx scripts/validate-data.ts",
+    "smoke:estimate": "tsx scripts/smoke-estimate.ts",
+    "smoke:route": "node --env-file=.env.local --import tsx scripts/smoke-route.ts"
+  },
+  "dependencies": {
+    "csv-parse": "^7.0.3",
+    "maplibre-gl": "^6.20.0",
+    "next": "16.2.10",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.10",
+    "prettier": "^3",
+    "tsx": "^4.23.15",
+    "typescript": "^5",
+    "vitest": "^3.2.4"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "electra": {
+    "accept_reserved_access": true,
+    "reason": "Toutes les stations Electra sont marquées 'Accès réservé' dans la consolidation ODRE (erreur de qualification de la source). Electra est un réseau ouvert au public : la recharge est accessible à tous via l'application Electra, sans abonnement obligatoire. La règle d'accès public est donc levée pour ce seul opérateur.",
+    "source": "https://www.electra.fr/",
+    "reviewed_at": "2026-11-28"
+  }
+}

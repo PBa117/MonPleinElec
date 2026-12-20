@@ -1,0 +1,92 @@
+[
+  {
+    "id": "renault-scenic-e-tech-87",
+    "brand": "Renault",
+    "model": "Scenic E-Tech 87kWh",
+    "battery_useful_kwh": 87,
+    "dc_connector": "CCS",
+    "consumption_kwh_100": {
+      "city": 13.4,
+      "road": 14.8,
+      "motorway": 22.3
+    },
+    "max_dc_power_kw": 150,
+    "charging_curve": [
+      { "soc": 0, "power_kw": 140 },
+      { "soc": 10, "power_kw": 147 },
+      { "soc": 20, "power_kw": 149 },
+      { "soc": 30, "power_kw": 132 },
+      { "soc": 40, "power_kw": 119 },
+      { "soc": 50, "power_kw": 106 },
+      { "soc": 60, "power_kw": 96 },
+      { "soc": 70, "power_kw": 87 },
+      { "soc": 80, "power_kw": 56 },
+      { "soc": 90, "power_kw": 35 },
+      { "soc": 100, "power_kw": 20 }
+    ],
+    "optimal_charge": {
+      "min_soc": 10,
+      "max_soc": 73
+    }
+  },
+  {
+    "id": "renault-megane-e-tech-60",
+    "brand": "Renault",
+    "model": "Megane E-Tech 60kWh",
+    "battery_useful_kwh": 60,
+    "dc_connector": "CCS",
+    "consumption_kwh_100": {
+      "city": 11.4,
+      "road": 12.2,
+      "motorway": 19
+    },
+    "max_dc_power_kw": 130,
+    "charging_curve": [
+      { "soc": 0, "power_kw": 120 },
+      { "soc": 10, "power_kw": 125 },
+      { "soc": 20, "power_kw": 104 },
+      { "soc": 30, "power_kw": 82 },
+      { "soc": 40, "power_kw": 81 },
+      { "soc": 50, "power_kw": 68 },
+      { "soc": 60, "power_kw": 59 },
+      { "soc": 70, "power_kw": 52 },
+      { "soc": 80, "power_kw": 38 },
+      { "soc": 90, "power_kw": 28 },
+      { "soc": 100, "power_kw": 20 }
+    ],
+    "optimal_charge": {
+      "min_soc": 10,
+      "max_soc": 77
+    }
+  },
+  {
+    "id": "renault-R5-52",
+    "brand": "Renault",
+    "model": "R5 52kWh",
+    "battery_useful_kwh": 52,
+    "dc_connector": "CCS",
+    "consumption_kwh_100": {
+      "city": 11.3,
+      "road": 10.7,
+      "motorway": 20.7
+    },
+    "max_dc_power_kw": 100,
+    "charging_curve": [
+      { "soc": 0, "power_kw": 90 },
+      { "soc": 10, "power_kw": 102 },
+      { "soc": 20, "power_kw": 102 },
+      { "soc": 30, "power_kw": 100 },
+      { "soc": 40, "power_kw": 92 },
+      { "soc": 50, "power_kw": 78 },
+      { "soc": 60, "power_kw": 69 },
+      { "soc": 70, "power_kw": 61 },
+      { "soc": 80, "power_kw": 53 },
+      { "soc": 90, "power_kw": 34 },
+      { "soc": 100, "power_kw": 20 }
+    ],
+    "optimal_charge": {
+      "min_soc": 10,
+      "max_soc": 80
+    }
+  }
+]

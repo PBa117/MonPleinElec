@@ -1,0 +1,33 @@
+{
+  "operator_id": "atlante",
+  "plans": [
+    {
+      "id": "atlante-direct",
+      "name": "Sans abonnement (app myAtlante / CB sans contact)",
+      "requires_subscription": false,
+      "subscription_cost_eur": 0,
+      "price_per_kwh_eur": 0.54,
+      "minute_fee_eur": 0,
+      "dc_min_power_kw": 100,
+      "status": "estimated",
+      "valid_from": "2026-11-28",
+      "source_url": "https://meilleurecharge.fr/operateur/atlante",
+      "last_reviewed_at": "2026-11-28",
+      "notes": "Atlante ne publie pas de grille officielle : prix variable par station, affiché dans l'app myAtlante et sur la borne (FAQ : https://atlante.energy/myatlante-app). 0,54 €/kWh DC relevé par MeilleureCharge (novembre 2026, 181 stations françaises). Le 0,36 € cité par la même source concerne l'AC. Réseau français 60-300 kW."
+    },
+    {
+      "id": "atlante-go",
+      "name": "Atlante Go",
+      "requires_subscription": true,
+      "subscription_cost_eur": 4.99,
+      "price_per_kwh_eur": 0.15,
+      "minute_fee_eur": 0,
+      "dc_min_power_kw": 100,
+      "status": "confirmed",
+      "valid_from": "2026-11-28",
+      "source_url": "https://atlante.energy/myatlante-app",
+      "last_reviewed_at": "2026-11-28",
+      "notes": "0,29 €/kWh sur tout le réseau Atlante France. Offre de lancement : 4,99 €/mois pour toute souscription avant le 31/12/2026 (tarif normal 9,99 €/mois — à réviser). Sans engagement, renouvellement tous les 30 jours. Donne aussi Powerdot 0,42 €/kWh et ChargeLeague 0,49 €/kWh — non modélisé en MVP (scénarios limités aux réseaux directs)."
+    }
+  ]
+}

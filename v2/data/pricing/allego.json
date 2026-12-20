@@ -1,0 +1,47 @@
+{
+  "operator_id": "allego",
+  "plans": [
+    {
+      "id": "allego-direct",
+      "name": "Paiement à l'usage (CB sans contact)",
+      "requires_subscription": false,
+      "subscription_cost_eur": 0,
+      "price_per_kwh_eur": 0.59,
+      "minute_fee_eur": 0,
+      "dc_min_power_kw": 50,
+      "status": "confirmed",
+      "valid_from": "2026-11-28",
+      "source_url": "https://www.allego.eu/fr/tarifs/",
+      "last_reviewed_at": "2026-11-28",
+      "notes": "Grille officielle France 'ultra-rapide' (> 50 kW, jusqu'à 400 kW) : 0,59 €/kWh TTC. Préautorisation CB 40 €. Frais d'occupation variables selon le site, montant non publié (environ 0,248 €/min après 45 min selon relevés presse) — non modélisés faute de source officielle."
+    },
+    {
+      "id": "allego-smart",
+      "name": "Allego Smart (application gratuite)",
+      "requires_subscription": false,
+      "subscription_cost_eur": 0,
+      "price_per_kwh_eur": 0.56,
+      "minute_fee_eur": 0,
+      "dc_min_power_kw": 50,
+      "status": "confirmed",
+      "valid_from": "2026-11-28",
+      "source_url": "https://www.allego.eu/fr/tarifs/",
+      "last_reviewed_at": "2026-11-28",
+      "notes": "Via l'application Allego (compte gratuit, sans abonnement) : 0,56 €/kWh en ultra-rapide. Mêmes frais d'occupation variables selon borne."
+    },
+    {
+      "id": "allego-plus",
+      "name": "Allego Plus",
+      "requires_subscription": true,
+      "subscription_cost_eur": 9.99,
+      "price_per_kwh_eur": 0.39,
+      "minute_fee_eur": 0,
+      "dc_min_power_kw": 50,
+      "status": "confirmed",
+      "valid_from": "2026-11-28",
+      "source_url": "https://www.allego.eu/fr/tarifs/",
+      "last_reviewed_at": "2026-11-28",
+      "notes": "9,99 €/mois, application requise : 0,39 €/kWh en ultra-rapide. Promo cashback 15/10-31/12/2026 : 0,20 €/kWh reversés en avoir sur environ 55 stations participantes (non modélisée : avoir, pas remise immédiate)."
+    }
+  ]
+}

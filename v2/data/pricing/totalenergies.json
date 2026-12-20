@@ -1,0 +1,35 @@
+{
+  "operator_id": "totalenergies",
+  "plans": [
+    {
+      "id": "totalenergies-direct",
+      "name": "Sans abonnement (QR code / CB / app Charge+)",
+      "requires_subscription": false,
+      "subscription_cost_eur": 0,
+      "price_per_kwh_eur": 0.62,
+      "minute_fee_eur": 0.5,
+      "minute_fee_after_minutes": 45,
+      "dc_min_power_kw": 50,
+      "status": "confirmed",
+      "valid_from": "2026-11-28",
+      "source_url": "https://services.totalenergies.fr/particuliers/energies-vehicules/electrique-rechargeable/pourquoi-choisir-electrique-totalenergies",
+      "last_reviewed_at": "2026-11-28",
+      "notes": "Grille officielle : bornes > 50 kW de 0,62 à 0,65 €/kWh TTC selon la station ; valeur retenue = plancher 'à partir de'. Exception : 6 stations Dijon/Toulouse à 0,59 €. Frais d'occupation 0,50 €/min au-delà de 45 min consécutives de connexion (pas de plafond publié). Bornes <= 50 kW : 0,52-0,55 € (hors périmètre MVP)."
+    },
+    {
+      "id": "totalenergies-zen",
+      "name": "Charge+ Option ZEN",
+      "requires_subscription": true,
+      "subscription_cost_eur": 3.9,
+      "price_per_kwh_eur": 0.53,
+      "minute_fee_eur": 0.5,
+      "minute_fee_after_minutes": 45,
+      "dc_min_power_kw": 50,
+      "status": "confirmed",
+      "valid_from": "2026-11-28",
+      "source_url": "https://chargeplus.totalenergies.com/fr/optionzen",
+      "last_reviewed_at": "2026-11-28",
+      "notes": "-15 % sur le prix public des bornes >= 50 kW TotalEnergies en France métropolitaine (hors Corse) -> environ 0,53-0,55 €/kWh ; valeur retenue 0,53. 3,90 €/mois sans engagement. Carte Charge+ 19,90 € (offerte sous conditions, non comptée dans le coût du trajet). Frais d'occupation inchangés."
+    }
+  ]
+}

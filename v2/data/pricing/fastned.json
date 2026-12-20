@@ -1,0 +1,47 @@
+{
+  "operator_id": "fastned",
+  "plans": [
+    {
+      "id": "fastned-direct",
+      "name": "Sans abonnement (prix standard)",
+      "requires_subscription": false,
+      "subscription_cost_eur": 0,
+      "price_per_kwh_eur": 0.61,
+      "minute_fee_eur": 0,
+      "dc_min_power_kw": 100,
+      "status": "confirmed",
+      "valid_from": "2026-11-28",
+      "source_url": "https://fastnedcharging.com/fr/recharge/tarifs",
+      "last_reviewed_at": "2026-11-28",
+      "notes": "Prix standard TTC France : CB sans contact, badge ou paiement à l'acte. Aucun frais de session ni de minute. Les badges d'interopérabilité peuvent appliquer leur propre tarif. Réseau jusqu'à 400 kW, tarif unique quelle que soit la puissance."
+    },
+    {
+      "id": "fastned-app",
+      "name": "Application Fastned (-10 %)",
+      "requires_subscription": false,
+      "subscription_cost_eur": 0,
+      "price_per_kwh_eur": 0.549,
+      "minute_fee_eur": 0,
+      "dc_min_power_kw": 100,
+      "status": "confirmed",
+      "valid_from": "2026-11-28",
+      "source_url": "https://fastnedcharging.com/fr/recharge/tarifs",
+      "last_reviewed_at": "2026-11-28",
+      "notes": "-10 % via l'app Fastned avec moyen de paiement propre (CB enregistrée), hors badge tiers : 0,61 x 0,90 = 0,549 €/kWh. Autocharge éligible."
+    },
+    {
+      "id": "fastned-gold",
+      "name": "Gold Member",
+      "requires_subscription": true,
+      "subscription_cost_eur": 5.99,
+      "price_per_kwh_eur": 0.43,
+      "minute_fee_eur": 0,
+      "dc_min_power_kw": 100,
+      "status": "confirmed",
+      "valid_from": "2026-11-28",
+      "source_url": "https://fastnedcharging.com/fr/recharge/tarifs",
+      "last_reviewed_at": "2026-11-28",
+      "notes": "-30 % soit 0,43 €/kWh. Promo moitié prix : 5,99 €/mois jusqu'au 31/01/2027 (tarif normal 11,99 €/mois — à réviser après cette date). 3 véhicules par foyer. Renouvellement le 1er de chaque mois, résiliable après 30 jours."
+    }
+  ]
+}

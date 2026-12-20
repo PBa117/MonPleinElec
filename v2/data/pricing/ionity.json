@@ -1,0 +1,61 @@
+{
+  "operator_id": "ionity",
+  "plans": [
+    {
+      "id": "ionity-direct",
+      "name": "IONITY Direct (sans abonnement, CB/QR code)",
+      "requires_subscription": false,
+      "subscription_cost_eur": 0,
+      "price_per_kwh_eur": 0.55,
+      "minute_fee_eur": 0,
+      "dc_min_power_kw": 100,
+      "status": "estimated",
+      "valid_from": "2026-07-01",
+      "source_url": "https://rechargeons.fr/recharge-publique/ionity",
+      "last_reviewed_at": "2026-11-28",
+      "notes": "0,55 €/kWh = minimum relevé le 10/11/2026 par Rechargeons sur la page officielle Ionity Passport. Ionity confirme 'jusqu'à 0,62 €/kWh' en France depuis le 01/07/2026 (https://ionity.eu/stories/why-are-charging-prices-changing-across-europe). Prix variable par station, affiché avant session. Frais de blocage à la minute après 60 min (montant non publié pour la France, non modélisé)."
+    },
+    {
+      "id": "ionity-app",
+      "name": "Application IONITY (sans abonnement)",
+      "requires_subscription": false,
+      "subscription_cost_eur": 0,
+      "price_per_kwh_eur": 0.52,
+      "minute_fee_eur": 0,
+      "dc_min_power_kw": 100,
+      "status": "estimated",
+      "valid_from": "2026-07-01",
+      "source_url": "https://rechargeons.fr/recharge-publique/ionity",
+      "last_reviewed_at": "2026-11-28",
+      "notes": "Tarif réduit via l'app IONITY sans abonnement : 0,52 €/kWh minimum relevé par Rechargeons le 10/11/2026 ; peut être supérieur selon la station (plafond officiel 0,62 €/kWh)."
+    },
+    {
+      "id": "ionity-motion",
+      "name": "IONITY Motion",
+      "requires_subscription": true,
+      "subscription_cost_eur": 5.99,
+      "price_per_kwh_eur": 0.39,
+      "minute_fee_eur": 0,
+      "dc_min_power_kw": 100,
+      "status": "estimated",
+      "valid_from": "2026-07-01",
+      "source_url": "https://rechargeons.fr/recharge-publique/ionity",
+      "last_reviewed_at": "2026-11-28",
+      "notes": "Cotisation 5,99 €/mois confirmée par la FAQ officielle Ionity ; 0,39 €/kWh France relevé par Rechargeons le 10/11/2026. Sans engagement. Version annuelle Motion 365 : 0,41 €/kWh, paiement unique 12 mois. Grille applicable aux abonnements souscrits après le 12/02/2026."
+    },
+    {
+      "id": "ionity-power",
+      "name": "IONITY Power",
+      "requires_subscription": true,
+      "subscription_cost_eur": 11.99,
+      "price_per_kwh_eur": 0.31,
+      "minute_fee_eur": 0,
+      "dc_min_power_kw": 100,
+      "status": "confirmed",
+      "valid_from": "2026-07-01",
+      "source_url": "https://ionity.eu/stories/why-are-charging-prices-changing-across-europe",
+      "last_reviewed_at": "2026-11-28",
+      "notes": "0,31 €/kWh = prix minimum abonnement France confirmé officiellement par Ionity (grille au 01/07/2026) ; 11,99 €/mois (FAQ officielle). Sans engagement. Version annuelle Power 365 : 0,33 €/kWh. Les abonnés d'avant le 12/02/2026 conservent l'ancienne grille."
+    }
+  ]
+}
