@@ -350,3 +350,17 @@ describe("estimate — cas infaisables et contraintes", () => {
     expect(result.noSubscriptionScenario).toBeNull();
   });
 });
+
+describe("estimate — consommation totale", () => {
+  it("vaut distance × consommation, avec ou sans recharge", () => {
+    for (const distanceKm of [300, 600]) {
+      const result = estimate(
+        baseInput({ route: indexRoute([{ distanceKm, roadType: "motorway" }]) }),
+      );
+      expect(result.evScenarios[0]!.energyConsumedKwh).toBeCloseTo(
+        (distanceKm * vehicle.consumption_kwh_100.motorway) / 100,
+        6,
+      );
+    }
+  });
+});

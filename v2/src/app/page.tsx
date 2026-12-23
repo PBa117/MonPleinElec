@@ -1,6 +1,6 @@
 import ThemeToggle from "@/components/ThemeToggle";
 import TripPlanner, { type OperatorOption, type VehicleOption } from "@/components/TripPlanner";
-import { loadImportDate, loadOperators, loadStations, loadVehicles } from "@/lib/data";
+import { loadImportDate, loadOperators, loadVehicles } from "@/lib/data";
 
 export default function HomePage() {
   const initialVehicles: VehicleOption[] = loadVehicles().map((v) => ({
@@ -21,8 +21,6 @@ export default function HomePage() {
       name: op.name,
     }));
 
-  const stationsCount = loadStations().length;
-  const operatorsCount = initialOperators.length;
   const importedAt = loadImportDate();
 
   return (
@@ -42,39 +40,7 @@ export default function HomePage() {
           </div>
 
           <div className="header-right">
-            <div className="header-badges" aria-label="Couverture des données">
-              <span className="meta-pill">
-                <strong>{stationsCount.toLocaleString("fr-FR")}</strong> stations DC ≥ 100 kW
-              </span>
-              <span className="meta-pill">
-                <strong>{operatorsCount}</strong> opérateurs comparés
-              </span>
-            </div>
             <ThemeToggle />
-          </div>
-        </div>
-
-        <div className="data-strip">
-          <div className="container data-strip-inner">
-            <span className="data-strip-item">
-              <strong>{stationsCount.toLocaleString("fr-FR")}</strong> bornes DC ≥ 100 kW
-            </span>
-            <span className="data-strip-sep" aria-hidden="true">
-              /
-            </span>
-            <span className="data-strip-item">
-              <strong>{operatorsCount}</strong> réseaux
-            </span>
-            {importedAt && (
-              <>
-                <span className="data-strip-sep data-strip-extra" aria-hidden="true">
-                  /
-                </span>
-                <span className="data-strip-item data-strip-extra">
-                  ODRE · import {importedAt.slice(0, 10)}
-                </span>
-              </>
-            )}
           </div>
         </div>
       </header>

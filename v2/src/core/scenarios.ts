@@ -289,6 +289,7 @@ export interface ScenarioResult {
   fixedStopTimeMin: number;
   numberOfStops: number;
   energyRechargedKwh: number;
+  /** Énergie consommée sur tout le trajet (détours inclus), batterie de départ comprise. */ energyConsumedKwh: number;
   stops: StopDetail[];
 }
 
@@ -403,6 +404,14 @@ function runSpec(
     fixedStopTimeMin,
     numberOfStops: stops.length,
     energyRechargedKwh: legs.reduce((sum, l) => sum + l.energyRechargedKwh, 0),
+    energyConsumedKwh: legs.reduce(
+      (sum, l, i) =>
+        sum +
+        (((i === 0 ? input.outboundStartSoc : input.returnStartSoc) - l.finalSoc) / 100) *
+          input.vehicle.battery_useful_kwh +
+        l.energyRechargedKwh,
+      0,
+    ),
     stops,
   };
 }

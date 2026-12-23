@@ -17,14 +17,14 @@ function subscribeTheme(callback: () => void) {
 }
 
 function getThemeSnapshot(): Theme {
-  return document.documentElement.dataset.theme === "light" ? "light" : "dark";
+  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 }
 
 function getThemeServerSnapshot(): Theme {
-  return "dark";
+  return "light";
 }
 
-/** Bascule cockpit sombre (par défaut) ↔ thème clair, mémorisée sur l'appareil. */
+/** Bascule thème clair (par défaut) ↔ sombre, mémorisée sur l'appareil. */
 export default function ThemeToggle() {
   const theme = useSyncExternalStore(subscribeTheme, getThemeSnapshot, getThemeServerSnapshot);
 

@@ -104,6 +104,7 @@ function mapScenario(
     fixed_stop_time_minutes: Math.round(scenario.fixedStopTimeMin),
     number_of_stops: scenario.numberOfStops,
     energy_recharged_kwh: round2(scenario.energyRechargedKwh),
+    energy_consumed_kwh: round2(scenario.energyConsumedKwh),
     stops_details: scenario.stops.map((stop, i) => {
       const station = stationById.get(stop.stationId);
       const plan = planById.get(stop.planId);

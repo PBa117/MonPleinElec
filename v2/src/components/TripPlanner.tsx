@@ -87,6 +87,7 @@ interface Scenario {
   fixed_stop_time_minutes: number;
   number_of_stops: number;
   energy_recharged_kwh: number;
+  energy_consumed_kwh: number;
   stops_details: StopDetail[];
 }
 
@@ -530,10 +531,14 @@ export default function TripPlanner({ initialVehicles, initialOperators }: TripP
   return (
     <div className="planner-layout">
       <aside className="planner-sidebar" id="parametres" ref={sidebarRef}>
-        <form className="panel form-panel" onSubmit={onSubmit} aria-label="Paramètres du trajet">
+        <form className="form-panel" onSubmit={onSubmit} aria-label="Paramètres du trajet">
+          <div className="zone-head">
+            <h2 className="zone-title">Préparez votre trajet</h2>
+            <p className="zone-subtitle">4 étapes, préremplies et modifiables.</p>
+          </div>
           <FormSection
             id="route"
-            index="01"
+            index="1"
             title="Itinéraire"
             preview={`${origin || "Départ"} → ${destination || "Destination"}`}
             collapsible={!isDesktop}
@@ -629,7 +634,7 @@ export default function TripPlanner({ initialVehicles, initialOperators }: TripP
 
           <FormSection
             id="vehicle"
-            index="02"
+            index="2"
             title="Véhicule électrique"
             preview={
               selectedVehicle
@@ -729,7 +734,7 @@ export default function TripPlanner({ initialVehicles, initialOperators }: TripP
 
           <FormSection
             id="battery"
-            index="03"
+            index="3"
             title="Batterie & fenêtre de charge"
             preview={`${arrivalMinSoc} → ${maxChargeSoc} % · départs ${outboundSoc} %${tripType === "round_trip" ? ` / ${returnSoc} %` : ""}`}
             collapsible={!isDesktop}
@@ -859,7 +864,7 @@ export default function TripPlanner({ initialVehicles, initialOperators }: TripP
 
           <FormSection
             id="operators"
-            index="04"
+            index="4"
             title={`Réseaux de charge (${selectedOperators.length}/${initialOperators.length})`}
             preview={`${selectedOperators.length} réseau${selectedOperators.length > 1 ? "x" : ""} sélectionné${selectedOperators.length > 1 ? "s" : ""} sur ${initialOperators.length}`}
             collapsible={!isDesktop}
@@ -1033,7 +1038,7 @@ export default function TripPlanner({ initialVehicles, initialOperators }: TripP
 
         {!loading && !result && !error && (
           <div className="panel empty-state">
-            <span className="eyebrow">Cockpit de recharge rapide VE</span>
+            <span className="eyebrow">Vos résultats</span>
             <h2>Quel opérateur choisir pour votre prochain grand trajet ?</h2>
             <p className="empty-lead">
               Renseignez votre itinéraire et ajustez votre fenêtre de recharge. MonPleinElec simule
@@ -1043,9 +1048,6 @@ export default function TripPlanner({ initialVehicles, initialOperators }: TripP
 
             <div className="feature-grid">
               <div className="feature-card">
-                <span className="feature-index" aria-hidden="true">
-                  01
-                </span>
                 <span className="feature-kpi">15 → 75 %</span>
                 <h3>Optimisé pour la courbe de charge</h3>
                 <p>
@@ -1054,9 +1056,6 @@ export default function TripPlanner({ initialVehicles, initialOperators }: TripP
                 </p>
               </div>
               <div className="feature-card">
-                <span className="feature-index" aria-hidden="true">
-                  02
-                </span>
                 <span className="feature-kpi">1 ou 2 réseaux</span>
                 <h3>Abonnements amortis sur le trajet</h3>
                 <p>
@@ -1065,9 +1064,6 @@ export default function TripPlanner({ initialVehicles, initialOperators }: TripP
                 </p>
               </div>
               <div className="feature-card">
-                <span className="feature-index" aria-hidden="true">
-                  03
-                </span>
                 <span className="feature-kpi">VE vs Thermique</span>
                 <h3>Écart de coût et de temps lisible</h3>
                 <p>
@@ -1099,6 +1095,10 @@ export default function TripPlanner({ initialVehicles, initialOperators }: TripP
 
         {!loading && result && (
           <div className="results-stack" id="resultats" ref={resultsRef} tabIndex={-1}>
+            <div className="zone-head">
+              <h2 className="zone-title">Vos résultats</h2>
+              <p className="zone-subtitle">Comparez, puis choisissez un scénario.</p>
+            </div>
             <div className="panel summary-banner">
               <div className="summary-top">
                 <div>
@@ -1251,6 +1251,12 @@ export default function TripPlanner({ initialVehicles, initialOperators }: TripP
                           )}
 
                           <dl className="scenario-kpis">
+                            <div className="scenario-kpi-total">
+                              <dt>Consommation totale</dt>
+                              <dd>
+                                {scenario.energy_consumed_kwh.toFixed(1).replace(".", ",")} kWh
+                              </dd>
+                            </div>
                             <div>
                               <dt>Tarif appliqué</dt>
                               <dd>{formatScenarioKwhPrices(scenario)}</dd>
@@ -1278,7 +1284,8 @@ export default function TripPlanner({ initialVehicles, initialOperators }: TripP
                           <div className="scenario-foot">
                             <span>
                               Charge : {formatDuration(scenario.charging_time_minutes)} ·{" "}
-                              {scenario.energy_recharged_kwh.toFixed(1)} kWh
+                              {scenario.energy_recharged_kwh.toFixed(1).replace(".", ",")} kWh
+                              rechargés
                             </span>
                             <span className="select-hint">
                               {isSelected ? "Affiché sur la carte ✓" : "Voir les arrêts →"}

@@ -21,7 +21,7 @@ test.describe("Accueil mobile (390 px)", () => {
     expect(results.violations).toEqual([]);
   });
 
-  test("sections repliables, thème clair mémorisé et cibles tactiles", async ({ page }) => {
+  test("sections repliables, thème sombre mémorisé et cibles tactiles", async ({ page }) => {
     await page.goto("/");
 
     const batteryToggle = page.locator('[aria-controls="section-battery"]');
@@ -31,11 +31,11 @@ test.describe("Accueil mobile (390 px)", () => {
     await expect(batteryToggle).toHaveAttribute("aria-expanded", "true");
     await expect(page.locator("#section-battery")).toBeVisible();
 
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
     await page.locator(".theme-toggle").click();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     await page.reload();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 
     const smallControls = await page
       .locator(".form-panel button, .form-panel input, .form-panel select, .mobile-cta-bar button")

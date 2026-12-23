@@ -145,14 +145,14 @@ export default function RouteMap({
         type: "line",
         source: "route",
         layout: { "line-cap": "round", "line-join": "round" },
-        paint: { "line-color": "#06101f", "line-width": 7, "line-opacity": 0.85 },
+        paint: { "line-color": "#ffffff", "line-width": 8, "line-opacity": 0.95 },
       });
       map.addLayer({
         id: "route-line",
         type: "line",
         source: "route",
         layout: { "line-cap": "round", "line-join": "round" },
-        paint: { "line-color": "#22d3ee", "line-width": 4 },
+        paint: { "line-color": "#1d6b47", "line-width": 4 },
       });
 
       const startCoord = coordinates[0]!;
