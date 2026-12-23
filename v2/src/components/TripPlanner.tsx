@@ -570,6 +570,7 @@ export default function TripPlanner({ initialVehicles, initialOperators }: TripP
                 <label htmlFor="origin">Départ</label>
                 <input
                   id="origin"
+                  maxLength={100}
                   value={origin}
                   onChange={(e) => setOrigin(e.target.value)}
                   placeholder="Ex. Paris, Lyon, Nantes…"
@@ -605,6 +606,7 @@ export default function TripPlanner({ initialVehicles, initialOperators }: TripP
                 <label htmlFor="destination">Destination</label>
                 <input
                   id="destination"
+                  maxLength={100}
                   value={destination}
                   onChange={(e) => setDestination(e.target.value)}
                   placeholder="Ex. Biarritz, Nice, Marseille…"

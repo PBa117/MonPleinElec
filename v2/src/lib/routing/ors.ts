@@ -8,6 +8,7 @@
 
 import { buildPolyline, type LonLat } from "@/core/geometry";
 import type { RouteLeg } from "@/core/route";
+import { withCache } from "./cache";
 import type { Coordinates, GeocodedPlace, RoutedTrip, RoutingProvider } from "./provider";
 import { readExtrasRanges, roadTypePerSegment, type RouteStep } from "./waytypes";
 
@@ -117,9 +118,13 @@ export class OrsProvider implements RoutingProvider {
   }
 }
 
-/** Provider serveur, instancié à la demande depuis l'environnement. */
+let cached: RoutingProvider | null = null;
+
+/** Provider serveur avec cache, instancié à la demande depuis l'environnement. */
 export function getRoutingProvider(): RoutingProvider {
+  if (cached) return cached;
   const key = process.env.ORS_API_KEY;
   if (!key) throw new Error("ORS_API_KEY manquante (voir .env.example)");
-  return new OrsProvider(key);
+  cached = withCache(new OrsProvider(key));
+  return cached;
 }

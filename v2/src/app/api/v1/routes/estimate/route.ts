@@ -10,14 +10,15 @@ import {
   loadVehicles,
   stationsAlongRoute,
 } from "@/lib/data";
+import { checkEstimateRate } from "@/lib/rate-limit";
 import { getRoutingProvider } from "@/lib/routing/ors";
 
 export const dynamic = "force-dynamic";
 
 const requestSchema = z
   .object({
-    origin: z.string().trim().min(1),
-    destination: z.string().trim().min(1),
+    origin: z.string().trim().min(1).max(100, "Le départ est limité à 100 caractères."),
+    destination: z.string().trim().min(1).max(100, "La destination est limitée à 100 caractères."),
     trip_type: z.enum(["one_way", "round_trip"]).default("one_way"),
     vehicle_id: z.string().min(1),
     outbound_start_soc: z.number().min(5).max(100).default(100),
@@ -142,6 +143,17 @@ function mapScenario(
 }
 
 export async function POST(request: Request) {
+  const retryAfter = checkEstimateRate(request.headers);
+  if (retryAfter > 0) {
+    const response = problem(
+      429,
+      "Trop de requêtes",
+      `Limite de calculs atteinte. Réessayez dans ${retryAfter} secondes.`,
+    );
+    response.headers.set("Retry-After", String(retryAfter));
+    return response;
+  }
+
   let body: unknown;
   try {
     body = await request.json();

@@ -51,6 +51,19 @@ export default function HomePage() {
 
       <footer className="site-footer">
         <div className="container footer-inner">
+          <a className="kofi-link" href="https://ko-fi.com/polo78" target="_blank" rel="noreferrer">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+              <path
+                d="M4 9h13v5.5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Zm13 1.5h1.2a2.8 2.8 0 0 1 0 5.6H16.6M8 3.5c-1 1.2 1 1.8 0 3.2M12 3.5c-1 1.2 1 1.8 0 3.2"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            Offrez-moi un café
+            <span className="sr-only"> sur Ko-fi (nouvel onglet)</span>
+          </a>
           <p>
             <strong>MonPleinElec</strong> — Outil open source (AGPL-3.0). Simulations indicatives
             hors trafic, météo et disponibilité temps réel des bornes.

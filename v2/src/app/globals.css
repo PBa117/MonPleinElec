@@ -2448,6 +2448,27 @@ input[type="range"]:focus-visible::-moz-range-thumb {
   color: var(--text-muted);
 }
 
+.kofi-link {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  margin-bottom: 0.5rem;
+  padding: 0 1.1rem;
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.kofi-link:hover {
+  border-color: var(--accent);
+}
+
 .footer-inner p {
   margin: 0;
 }
